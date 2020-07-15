@@ -15,7 +15,9 @@ Automate the processes for when SREs join or leave the team.
 ### Automate adding and removing a Zabbix user
 ### Automate adding a GitLab user to / removing from a GitLab Group
 
+
 ***
+
 
 ### Automate adding and removing a PagerDuty user
 **pagerduty_user:**
@@ -77,7 +79,9 @@ PagerDuty users are managed via Ansible. To remove a user from PD, clone the Git
 * **Run the Main Playbook for removing Users:**
   `ansible-playbook playbooks/pagerduty_user_removal_playbook.yml –ask-vault-pass`
 
+
 ***
+
 
 ### Automate adding and removing a Jenkins user
 
