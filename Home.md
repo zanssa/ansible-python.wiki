@@ -21,7 +21,7 @@ This is a custom Ansible module built to manage the creation of a user on PagerD
 The below requirements are needed on the host that executes this module:
 * python >=2.6
 * ‘pdpyras’ Python module = 4.1.1
-* * for installing PagerDuty python library: “pip install pdpyras”
+  * for installing PagerDuty python library: “pip install pdpyras”
   * more information about the library can be found here.
 * PagerDuty API Access.
 
