@@ -92,6 +92,74 @@ Zabbix users are managed via Ansible. To remove a user, clone the GitHub reposit
 
 ### Automate adding a GitLab user to / removing from a GitLab Group
 
+**Gitlab_group_members:**
+
+This is a custom Ansible module built to manage the addition of a user on GitLab to a group when state is defined as present, and manage the removal of a user from a GitLab group when state is defined as absent.
+
+**Requirements**
+
+The below requirements are needed on the host that executes this module:
+* python >=2.6
+* ‘python-gitlab’ Python module <=1.15.0
+   for installing Zabbix python library: `pip install python-gitlab`
+   
+   more information about the library can be found [here](https://python-gitlab.readthedocs.io/en/stable/).
+* Administrator rights on the GitLab Server.
+
+**Notes:**
+* The module is written in python and follows the standard format as explained .
+* The module can be used by ansible-playbook and it has been tested on that.
+* **supports_check_mode** is allowed in this module, which will help in reporting whether changes occur or not.
+
+### Changes to GitLab Group Memberships
+
+### Add a User to GitLab Group
+
+GitLab group memberships are managed via Ansible. To add a user to a group, clone the GitHub repository `‘ansible-sre’` to your home directory on the machine where you will be running the playbook.
+* On a Terminal, navigate to the directory, `’ansible-sre’` to make some changes to the variables files before running the main playbook for adding users:
+
+* **GitLab Login Info Variable File:**
+
+  * Add your GitLab API’s private token as this data will be used for authenticating with GitLab server in the file: 
+    `roles/gitlab/vars/gitlab_login_info.yml`, make the proper change and make sure you save that.
+  * As the file contains sensitive data, you will need to encrypt it using ansible-vault: On a Terminal,
+     `ansible-vault encrypt ~/ansible-role/roles/gitlab/vars/gitlab_login_info.yml`
+  * You will be prompted to enter a new vault password, which you will be asked for when running ansible playbook to decrypt your data.
+
+* **Add A list of the Usernames You Want to Add:**
+  * Modify the usernames loop list on the playbook: 
+    `~/ansible-role/roles/gitlab/tasks/gitlab_group_members_addition.yml`
+
+* **Run the Main Playbook for adding Users:**
+  
+  `ansible-playbook playbooks/gitlab_user_addition_playbook.yml –ask-vault-pass`
+
+**Note**: As this playbook is written with the default GitLab group a new SRE will be added to and given the appropriate
+access level, you wouldn’t need to use a variable file unless you are working to add users in different groups with different
+access levels. _In that case_, you can follow the instructions provided in other processes to create an acceptable variable file.
+Make sure you run the playbook, `gitlab_user_addition_general_playbook.yml`.
+
+
+### Remove a User from GitLab Group
+
+GitLab group memberships are managed via Ansible. To remove a user from a group, clone the GitHub repository ‘ansible-sre’ to your home directory on the machine where you will be running the playbook.
+* On a Terminal, navigate to the directory, ’ansible-sre’ to make some changes to the variables files before running the main playbook for removing users:
+
+* **GitLab Login Info Variable File:**
+  * Add your GitLab API’s private token as this data will be used for authenticating with GitLab server in the file: 
+     `roles/gitlab/vars/gitlab_login_info.yml`, make the proper change and make sure you save that.
+  * As the file contains sensitive data, you will need to encrypt it using ansible-vault: On a Terminal,
+    `ansible-vault encrypt ~/ansible-role/roles/gitlab/vars/gitlab_login_info.yml`
+  * You will be prompted to enter a new vault password, which you will be asked for when running ansible playbook to decrypt your data.
+ 
+* **Add A list of the Usernames You Want to Remove:**
+  * Modify the usernames loop list on the playbook:
+    `~/ansible-role/roles/gitlab/tasks/gitlab_group_members_removal.yml`
+
+* **Run the Main Playbook for removing Users:**
+
+  `ansible-playbook playbooks/gitlab_group_members_removal_playbook.yml –ask-vault-pass`
+
 
 ***
 
