@@ -49,7 +49,7 @@ The below requirements are needed on the host that executes this module:
   * This will create a variable file and save it in the proper directory for you, which is `~/ansible-sre/roles/pagerduty/vars/pagerduty_user_creation_data.yml`
 
 * **Run the Main Playbook for adding Users**:
-`ansible-playbook playbooks/pagerduty/pagerduty_user_creation_playbook.yml –ask-vault-pass`
+`ansible-playbook playbooks/pagerduty_user_creation_playbook.yml –ask-vault-pass`
 
 **Note:** As this playbook is written with the default PD role a new SRE will be added to, you wouldn’t need to specify that in the variable file unless you are working to add users with different roles. In that case, you can add that value in the CSV file and it will be included in the variable yml. You will also need to modify the ~/ansible-sre/roles/pagerduty/tasks/pagerduty_user_creation.yml to point to the variable name in the yml file.
 
