@@ -2,16 +2,16 @@
 Automate the processes for when SREs join or leave the team.
 
 ### Table of Contents
-* [Automate adding and removing a Zabbix user](https://github.com/zanssa/ansible-sre/wiki#automate-adding-and-removing-a-zabbix-user)
+* [Automate adding and removing a Zabbix user](https://github.com/zanssa/ansible-sre/wiki/ansible-sre#automate-adding-and-removing-a-zabbix-user)
     * [Add a user to Zabbix](https://github.com/zanssa/ansible-sre/wiki/ansible-sre#add-a-user-to-zabbix)
     * [Remove a user from Zabbix](https://github.com/zanssa/ansible-sre/wiki/ansible-sre#remove-a-user-from-zabbix)
-* [Automate adding a GitLab user to / removing from a GitLab Group](https://github.com/zanssa/ansible-sre/wiki#automate-adding-a-gitlab-user-to--removing-from-a-gitlab-group)
-* [Automate adding and removing a PagerDuty user](https://github.com/zanssa/ansible-sre/wiki#automate-adding-and-removing-a-pagerduty-user) 
-   * [Add a User to PagerDuty](https://github.com/zanssa/ansible-sre/wiki#add-a-user-to-pagerduty)
-   * [Remove a User from PagerDuty](https://github.com/zanssa/ansible-sre/wiki#remove-a-user-from-pagerduty)
-* [Automate adding and removing a Jenkins user](https://github.com/zanssa/ansible-sre/wiki#automate-adding-and-removing-a-jenkins-user)
-   * [Add a User to Jenkins](https://github.com/zanssa/ansible-sre/wiki#add-a-user-to-jenkins)
-   * [Remove a User from Jenkins](https://github.com/zanssa/ansible-sre/wiki#remove-a-user-from-jenkins)
+* [Automate adding a GitLab user to / removing from a GitLab Group](https://github.com/zanssa/ansible-sre/wiki/ansible-sre#automate-adding-a-gitlab-user-to--removing-from-a-gitlab-group)
+* [Automate adding and removing a PagerDuty user](https://github.com/zanssa/ansible-sre/wiki/ansible-sre#automate-adding-and-removing-a-pagerduty-user) 
+   * [Add a User to PagerDuty](https://github.com/zanssa/ansible-sre/wiki/ansible-sre#add-a-user-to-pagerduty)
+   * [Remove a User from PagerDuty](https://github.com/zanssa/ansible-sre/wiki/ansible-sre#remove-a-user-from-pagerduty)
+* [Automate adding and removing a Jenkins user](https://github.com/zanssa/ansible-sre/wiki/ansible-sre#automate-adding-and-removing-a-jenkins-user)
+   * [Add a User to Jenkins](https://github.com/zanssa/ansible-sre/wiki/ansible-sre#add-a-user-to-jenkins)
+   * [Remove a User from Jenkins](https://github.com/zanssa/ansible-sre/wiki/ansible-sre#remove-a-user-from-jenkins)
 
 
 ### Automate adding and removing a Zabbix user
