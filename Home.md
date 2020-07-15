@@ -17,7 +17,7 @@ Automate the processes for when SREs join or leave the team.
 **pagerduty_user:**
 This is a custom Ansible module built to manage the creation of a user on PagerDuty when state is defined as present, and manage the removal of a user from PagerDuty when state is defined as absent.
 
-**Requirements**
+**Requirements:**
 
 The below requirements are needed on the host that executes this module:
 * python >=2.6
@@ -33,7 +33,7 @@ The below requirements are needed on the host that executes this module:
 
 ### Changes to PagerDuty Accounts
 
-**Add a User to PagerDuty**
+### **Add a User to PagerDuty**
 * PagerDuty users are managed via Ansible. To create a user account, clone the GitHub repository ‘ansible-sre’ to your home directory on the machine where you will be running the playbook.
 * On a Terminal, navigate to the directory, ’ansible-sre’ to make some changes to the variables files before running the main playbook for adding users:
 * **PagerDuty Login Info Variable File**:
@@ -57,4 +57,23 @@ The below requirements are needed on the host that executes this module:
 **Note:** As this playbook is written with the default PD role a new SRE will be added to, you wouldn’t need to specify that in the variable file unless you are working to add users with different roles. In that case, you can add that value in the CSV file and it will be included in the variable yml. You will also need to modify the ~/ansible-sre/roles/pagerduty/tasks/pagerduty_user_creation.yml to point to the variable name in the yml file.
 
 
+### **Remove a User from PagerDuty**
+PagerDuty users are managed via Ansible. To remove a user from PD, clone the GitHub repository ‘ansible-sre’ to your home directory on the machine where you will be running the playbook.
+* On a Terminal, navigate to the directory, ’ansible-sre’ to make some changes to the variables files before running the main playbook for removing users:
+* **PagerDuty Login Info Variable File:**
+  * Add your PagerDuty API’s access token as this data will be used for authenticating with PagerDuty API in the file: `roles/pagerduty/vars/pagerduty_login_info.yml`, make the proper change and make sure you save that.
+  * As the file contains sensitive data, you will need to encrypt it using ansible-vault: On a Terminal, 
+     `ansible-vault encrypt ~/ansible-role/roles/pagerduty/vars/pagerduty_login_info.yml`
+  * You will be prompted to enter a new vault password, which you will be asked for when running ansible playbook to decrypt your data.
+
+* **Add A list of the Usernames You Want to Remove:**
+  * Modify the usernames loop list on the playbook:
+ `~/ansible-role/roles/pagerduty/tasks/pagerduty_user_removal.yml`
+ 
+* **Run the Main Playbook for removing Users:**
+  `ansible-playbook playbooks/pagerduty_user_removal_playbook.yml –ask-vault-pass`
+
+***
+
 ### Automate adding and removing a Jenkins user
+
