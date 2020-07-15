@@ -66,7 +66,25 @@ Zabbix users are managed via Ansible. To add a user, clone the GitHub repository
     ansible-playbook playbooks/zabbix_user_creation_media_playbook.yml –ask-vault-pass
 
 
+### Remove a user from Zabbix
 
+Zabbix users are managed via Ansible. To remove a user, clone the GitHub repository `‘ansible-sre’` to your home directory on the machine where you will be running the playbook.
+* On a Terminal, navigate to the directory ,`’ansible-sre’` to make some changes on the variables files before running the main playbook for removing users:
+
+* **Zabbix Login Info Variable File:**
+  * Add your Zabbix’s username and password as this data will be used for authenticating with Zabbix server in the file: 
+     `roles/zabbix/vars/zabbix_login_info.yml`, make the proper change and make sure you save that.
+  * As the file contains sensitive data, you will need to encrypt it using ansible-vault: On a Terminal,
+    `ansible-vault encrypt ~/ansible-role/roles/zabbix/vars/zabbix_login_info.yml`
+  * You will be prompted to enter a new vault password, which you will be asked for when running ansible playbook to decrypt your data.
+
+* **Add A list of the Usernames You Want to Remove:**
+  * Modify the usernames loop list on the playbook:
+     `~/ansible-role/roles/zabbix/tasks/zabbix_user_removal.yml`
+
+* **Run the Main Playbook for removing Users:**
+
+   `ansible-playbook playbooks/zabbix_user_removal_playbook.yml –ask-vault-pass`
 
 ***
 
