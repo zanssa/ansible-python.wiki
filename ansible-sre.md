@@ -13,6 +13,63 @@ Automate the processes for when SREs join or leave the team.
 
 
 ### Automate adding and removing a Zabbix user
+
+**zabbix_user**
+
+This is a custom Ansible module built to manage the creation of a user account on Zabbix when
+state is defined as present, update of an existing user account information when state is present with
+an option of forcing the update to replace the current configuration or keeping it while configuring the
+new changes, and manage the removal of a user account when state is defined as absent.
+
+**Requirements**
+The below requirements are needed on the host that executes this module:
+  * python >=2.6
+  * zabbix-api >= 0.5.4
+    for installing Zabbix python library: `pip install zabbix-api`
+    more information about the library can be found [here](https://pypi.org/project/zabbix-api/).
+
+**Notes:**
+* The module is written in python and follows the standard format as explained here.
+* The module can be used by ansible-playbook and it has been tested on that. Due to the development of Zabbix API, this module is fully functional with Zabbix server version 4.4 and higher. In case there is a need of updating a media configuration for a user account on Zabbix
+server running a version older than 4, it will fail as there will be a need to call a different function, which is user.updateprofile. More information can be found [here](https://www.zabbix.com/documentation/3.0/manual/api/reference/user/update). However, there should be no issue when using it for creating or deleting a user account.
+* In case that the word ‘zabbix’ is used as a value of ‘login_password’ parameter, the word will be replaced by ***** in all module output as a result of using ‘no_log’ option while declaring the parameter in Ansible module. More info can be found in [here](https://docs.ansible.com/ansible/latest/network/user_guide/faq.html#why-is-my-output-sometimes-replaced-with).
+* **supports_check_mode** is allowed in this module, which will help in reporting whether changes occur or not.
+
+### Changes to Zabbix Accounts
+
+### Add a user to Zabbix
+
+Zabbix users are managed via Ansible. To add a user, clone the GitHub repository `‘ansible-sre’` to your home directory on the machine where you will be running the playbook.
+* On a Terminal, navigate to the directory, * ’ansible-sre’ to make some changes to the variables files before running the main playbook for creating users:
+
+* **Zabbix Login Info Variable File:**
+  * Add your Zabbix’s username and password as this data will be used for authenticating with Zabbix server in the file: `roles/zabbix/vars/zabbix_login_info.yml`, make the proper change and make sure you save that.
+  * As the file contains sensitive data, you will need to encrypt it using ansible-vault: On a Terminal,
+    `ansible-vault encrypt ~/ansible-role/roles/zabbix/vars/zabbix_login_info.yml`
+  * You will be prompted to enter a new vault password, which you will be asked for when running ansible playbook to decrypt your data.
+
+* **Zabbix User Creation Data Variable File:**
+
+  * Place the CSV file that contains users’ data you want to create in the following path: `~/ansible-sre/roles/zabbix/files/`
+  * You will need to convert the data format to yaml. To do so, modify the values of ‘csv_file’ and ‘yaml file’ in CSV_To_YAML_Files.yml.
+    Note: Use the same format of the file name: _toolname_user_creation_data.yml_
+  * After saving the changes you made on the file, run the playbook: `ansible-playbook playbooks/CSV_To_YAML_Files.yml`
+
+  This will create a variable file and save it at the proper directory for you, which is 
+   `~/ansible-sre/roles/zabbix/vars/CSV_To_YAML_Files.yml`
+
+* **Run the Main Playbook for Creating Users:**
+
+  * In case you are creating users without setting up the media:
+    ansible-playbook playbooks/zabbix_user_creation_playbook.yml –ask-vault-pass
+  * In case you are creating users with setting up the media:
+    ansible-playbook playbooks/zabbix_user_creation_media_playbook.yml –ask-vault-pass
+
+
+
+
+***
+
 ### Automate adding a GitLab user to / removing from a GitLab Group
 
 
@@ -29,7 +86,7 @@ The below requirements are needed on the host that executes this module:
 * python >=2.6
 * ‘pdpyras’ Python module = 4.1.1
   * for installing PagerDuty python library: `pip install pdpyras`
-  * more information about the library can be found here.
+  * more information about the library can be found [here](https://pagerduty.github.io/pdpyras/).
 * PagerDuty API Access.
 
 **Notes:**
