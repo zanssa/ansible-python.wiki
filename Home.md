@@ -77,3 +77,52 @@ PagerDuty users are managed via Ansible. To remove a user from PD, clone the Git
 
 ### Automate adding and removing a Jenkins user
 
+### Changes to Jenkins Accounts
+
+**Prerequisites:**
+  * Python >= 2.6
+  * Jenkins API Access.
+
+### **Add a User to Jenkins**
+
+Jenkins users are managed via Ansible. To create a user account, clone the GitHub repository `‘ansible-sre’` to your home directory on the machine where you will be running the playbook.
+On a Terminal, navigate to the directory, `’ansible-sre’` to make some changes to the variables files before running the main playbook for adding users:
+
+* **Jenkins Login Info Variable File:**
+  * Add your Jenkins API’s token as this data will be used for authenticating with Jenkins Server in the file: `roles/jenkins/vars/jenkins_login_info.yml`, make the proper change and make sure you save that.
+  * As the file contains sensitive data, you will need to encrypt it using ansible-vault:
+ On a Terminal, `ansible-vault encrypt ~/ansible-role/roles/jenkins/vars/jenkins_login_info.yml`
+  * You will be prompted to enter a new vault password, which you will be asked for when running ansible playbook to decrypt your data.
+
+* **Jenkins User Creation Data Variable File:**
+  * Place the CSV file that contains users’ data you want to create in the following path: `~/ansible-role/roles/jenkins/files/`
+  * You will need to convert the data format to yaml. To do so, modify the values of ‘csv_file’ and ‘yaml file’ in CSV_To_YAML_Files.yml
+   Note: Use the same format of the file name: _toolname_user_creation_data.yml_
+  * After saving the changes you made on the file, run the playbook: 
+     `ansible-playbook playbooks/jenkins_user_creation_data.yml`
+   This will create a variable file and save it in the proper directory for you, which is
+ `~/ansible-sre/roles/jenkins/vars/jenkins_user_creation_data.yml`
+
+* **Run the Main Playbook for adding Users:**
+
+`ansible-playbook playbooks/jenkins_user_creation_playbook.yml –ask-vault-pass`
+ 
+
+### Remove a User from Jenkins
+Jenkins users are managed via Ansible. To remove a user from PD, clone the GitHub repository `‘ansible-sre’` to your home directory on the machine where you will be running the playbook.
+* On a Terminal, navigate to the directory, `’ansible-sre’` to make some changes to the variables files before running the main playbook for removing users:
+
+* **Jenkins Login Info Variable File:**
+  * Add your Jenkins API’s access token as this data will be used for authenticating with Jenkins API in the file: 
+    `roles/jenkins/vars/jenkins_login_info.yml`, make the proper change and make sure you save that.
+   * As the file contains sensitive data, you will need to encrypt it using ansible-vault: On a Terminal,
+     `ansible-vault encrypt ~/ansible-role/roles/jenkins/vars/jenkins_login_info.yml`
+   * You will be prompted to enter a new vault password, which you will be asked for when running ansible playbook to decrypt your data.
+
+* **Add A list of the Usernames You Want to Remove:**
+* Modify the usernames loop list on the playbook:
+ `~/ansible-role/roles/jenkins/tasks/jenkins_user_removal.yml`
+
+* Run the Main Playbook for removing Users:
+`ansible-playbook playbooks/jenkins_user_removal_playbook.yml –ask-vault-pass`
+
