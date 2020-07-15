@@ -38,7 +38,8 @@ The below requirements are needed on the host that executes this module:
 * On a Terminal, navigate to the directory, ’ansible-sre’ to make some changes to the variables files before running the main playbook for adding users:
 * **PagerDuty Login Info Variable File**:
   *  Add your PagerDuty API’s token as this data will be used for authenticating with PagerDuty in the file: `roles/pagerduty/vars/pagerduty_login_info.yml`, make the proper change and make sure you save that.
-  * As the file contains sensitive data, you will need to encrypt it using ansible-vault: On a Terminal, `ansible-vault encrypt ~/ansible-role/roles/pagerduty/vars/pagerduty_login_info.yml`
+  * As the file contains sensitive data, you will need to encrypt it using ansible-vault: On a Terminal,
+ `ansible-vault encrypt ~/ansible-role/roles/pagerduty/vars/pagerduty_login_info.yml`
   * You will be prompted to enter a new vault password, which you will be asked for when running ansible playbook to decrypt your data.
 
 * **PagerDuty User Creation Data Variable File**:
@@ -46,9 +47,11 @@ The below requirements are needed on the host that executes this module:
   * You will need to convert the data format to yaml. To do so, modify the values of ‘csv_file’ and ‘yaml file’ in `CSV_To_YAML_Files.yml`.
   * Note: Use the same format of the file name: _toolname_user_creation_data.yml_
   * After saving the changes you made on the file, run the playbook:` ansible-playbook playbooks/CSV_To_YAML_Files.yml`
-  * This will create a variable file and save it in the proper directory for you, which is `~/ansible-sre/roles/pagerduty/vars/pagerduty_user_creation_data.yml`
+  * This will create a variable file and save it in the proper directory for you, which is 
+`~/ansible-sre/roles/pagerduty/vars/pagerduty_user_creation_data.yml`
 
 * **Run the Main Playbook for adding Users**:
+
 `ansible-playbook playbooks/pagerduty_user_creation_playbook.yml –ask-vault-pass`
 
 **Note:** As this playbook is written with the default PD role a new SRE will be added to, you wouldn’t need to specify that in the variable file unless you are working to add users with different roles. In that case, you can add that value in the CSV file and it will be included in the variable yml. You will also need to modify the ~/ansible-sre/roles/pagerduty/tasks/pagerduty_user_creation.yml to point to the variable name in the yml file.
