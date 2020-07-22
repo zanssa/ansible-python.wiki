@@ -14,7 +14,9 @@ Automate the processes for when SREs join or leave the team.
 * [Automate adding and removing a Jenkins user](https://github.com/zanssa/ansible-sre/wiki/ansible-sre#automate-adding-and-removing-a-jenkins-user)
    * [Add a User to Jenkins](https://github.com/zanssa/ansible-sre/wiki/ansible-sre#add-a-user-to-jenkins)
    * [Remove a User from Jenkins](https://github.com/zanssa/ansible-sre/wiki/ansible-sre#remove-a-user-from-jenkins)
-
+* [Automate assign/unassign permissions to Jenkins user](https://github.com/zanssa/ansible-sre/wiki/ansible-sre#automate-assignunassign-permissions-to-jenkins-user)
+   * [Add a Role to Jenkins User](https://github.com/zanssa/ansible-sre/wiki/ansible-sre#add-a-role-to-jenkins-user)
+   * [Remove a User Role from a Jenkins User](https://github.com/zanssa/ansible-sre/wiki/ansible-sre#remove-a-user-role-from-a-jenkins-user)
 
 ### Automate adding and removing a Zabbix user
 
