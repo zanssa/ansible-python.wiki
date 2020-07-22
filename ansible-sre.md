@@ -281,3 +281,108 @@ Jenkins users are managed via Ansible. To remove a user from PD, clone the GitHu
 * Run the Main Playbook for removing Users:
 `ansible-playbook playbooks/jenkins_user_removal_playbook.yml –ask-vault-pass`
 
+
+
+
+***
+
+
+### Automate assign/unassign permissions to Jenkins user
+
+**jenkins_user_role:**
+
+This is a custom Ansible module built to manage the assignment of a role to a user on Jenkins when state is defined as present, and manage the removal of a role assignment from a user when state is defined as absent.
+
+**Requirements**
+
+The below requirements are needed on the host that executes this module:
+   * python >=2.6
+   * Jenkins API Access.
+   * Administrative rights to manage Role-based Authorization Strategy Plugin on Jenkins Server.
+
+
+**Parameters**
+
+| Parameters   | Choices/Default | Comments      |
+|    :---:     |     :---:       |      :---      |
+| jenkins_user (string / required) |      | Name of the user in Jenkins Server  |
+| server_url (string / required)   |      | URL of a Jenkins server |
+| login_user (string / required)   |      | A user account with admin privileges to authenticate with Jenkins server |
+| access_token (string / required) |      | An API access token to authenticate with Jenkins REST API |
+| role_type (string / required)    | Choices: **global role**, item role | The type of the role on Jenkins server |
+| role_name (string / required)    |      | Name of the role on Jenkins server |
+| State | Choices: present, absent | State of the user. On **present**, it will assign a role to a user if the assignment doesn’t exist. On **absent**, will remove the assignment of a role from a user if it exists |
+
+**Notes:**
+* The module is written in python and follows the standard format as explained [here](https://docs.ansible.com/ansible/latest/dev_guide/developing_modules_documenting.html).
+* The module can be used by ansible-playbook and it has been tested on that.
+* supports_check_mode is allowed in this module, which will help in reporting whether changes occur or not.
+
+
+### Changes to Jenkins Permission Assignments
+
+**Description:**
+This document describes how to manage a user role on Jenkins.
+
+**Prerequisites:**
+  * Python >= 2.6
+  * Jenkins API Access.
+  * Administrative rights to manage Role-based Authorization Strategy Plugin on Jenkins Server.
+
+### Add a Role to Jenkins User
+
+Jenkins user roles are managed via Ansible. To assign a role, clone the GitHub repository ‘`ansible-sre`’ to your home directory on the machine where you will be running the playbook.
+
+On a Terminal, navigate to the directory, `’ansible-sre`’ to make some changes to the variables files before running the main playbook:
+
+* **Jenkins Login Info Variable File:**
+
+   * Add your Jenkins API’s token as this data will be used for authenticating with Jenkins Server in the file: 
+    `roles/jenkins/vars/jenkins_login_info.yml`, make the proper change and make sure you save that.
+
+   * As the file contains sensitive data, you will need to encrypt it using ansible-vault: On a Terminal, 
+    `ansible-vault encrypt ~/ansible-role/roles/jenkins/vars/jenkins_login_info.yml`
+
+  * You will be prompted to enter a new vault password, which you will be asked for when running ansible playbook to decrypt your data.
+
+* **Jenkins User Role Assignment Data Variable File:**
+  * Place the CSV file that contains users’ data you want to create in the following path: `~/ansible-role/roles/jenkins/files/`
+  * You will need to convert the data format to yaml. To do so, modify the values of `‘csv_file’` and `‘yaml file’` in `CSV_To_YAML_Files.yml`
+    Note: Use the same format of the file name: jenkins_user_role_assignment_data.yml
+  * After saving the changes you made on the file, run the playbook: `ansible-playbook playbooks/ CSV_To_YAML_Files.yml`
+    This will create a variable file and save it in the proper directory for you, which is 
+     `~/ansible-sre/roles/jenkins/vars/jenkins_user_role_assignemnt_data.yml`
+
+* **Run the Main Playbook for adding a User Role:**
+
+`ansible-playbook playbooks/jenkins/Jenkins_assign_user_role _playbook.yml –ask-vault-pass`
+
+
+
+
+### Remove a User Role from a Jenkins User
+	
+Jenkins user roles are managed via Ansible. To unassign a role, clone the GitHub repository `‘ansible-sre’` to your home directory on the machine where you will be running the playbook.
+
+On a Terminal, navigate to the directory, `’ansible-sre’` to make some changes to the variables files before running the main playbook:
+
+* **Jenkins Login Info Variable File:**
+   * Add your Jenkins API’s token as this data will be used for authenticating with Jenkins Server in the file: 
+     `roles/jenkins/vars/jenkins_login_info.yml`, make the proper change and make sure you save that.
+   * As the file contains sensitive data, you will need to encrypt it using ansible-vault: On a Terminal,
+      `ansible-vault encrypt ~/ansible-sre/roles/jenkins/vars/jenkins_login_info.yml`
+   * You will be prompted to enter a new vault password, which you will be asked for when running ansible playbook to decrypt your data.
+
+
+* **Jenkins User Role Removal Data Variable File:**
+   * Place the CSV file that contains users’ data you want to create in the following path: `~/ansible-role/roles/jenkins/files/`
+   * You will need to convert the data format to yaml. To do so, modify the values of ‘csv_file’ and ‘yaml file’ in `CSV_To_YAML_Files.yml`
+     Note: Use the same format of the file name: `jenkins_user_role_removal_data.yml`
+   * After saving the changes you made on the file, run the playbook: `ansible-playbook playbooks/ CSV_To_YAML_Files.yml`
+     This will create a variable file and save it in the proper directory for you, which is 
+     `~/ansiblesre/roles/jenkins/vars/jenkins_user_role_removal_data.yml`
+
+* **Run the Main Playbook for removing a User Role:**
+   
+  `ansible-playbook playbooks/jenkins/Jenkins_remove_user_role _playbook.yml –ask-vault-pass`
+
